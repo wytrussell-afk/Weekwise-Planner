@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f6f2">
+  <title>Jane Doe | Weekwise Student Planner</title>
+  <link rel="stylesheet" href="planner.css">
+  <script src="planner.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="wordmark" href="#week" aria-label="Weekwise home"><span class="brand-mark">W</span> weekwise</a>
+    <div class="profile"><span class="profile-avatar" aria-hidden="true">JD</span><span>Jane Doe</span><span class="term-label">Fall term</span></div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <p class="sidebar-label">Workspace</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#week"><span class="nav-icon" aria-hidden="true">▦</span>My week</a>
+        <a class="nav-link" href="#tasks"><span class="nav-icon" aria-hidden="true">✓</span>Tasks</a>
+        <a class="nav-link" href="#courses"><span class="nav-icon" aria-hidden="true">▤</span>Courses</a>
+      </nav>
+      <div class="sidebar-note">
+        <span class="note-kicker">A little at a time</span>
+        <p>Make room for the work, and the rest will follow.</p>
+        <span class="note-rule" aria-hidden="true"></span>
+      </div>
+      <p class="sidebar-footer">Your semester, in rhythm.</p>
+    </aside>
+
+    <main class="content">
+      <section class="page-heading" aria-labelledby="pageTitle">
+        <div>
+          <p class="eyebrow">STUDENT PLANNER <span aria-hidden="true">/</span> WEEK VIEW</p>
+          <h1 id="pageTitle">Make this week count.</h1>
+          <p class="intro">A clear view of classes, plans, and the next thing to do.</p>
+        </div>
+        <a class="today-link" href="#week">Jump to this week <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="summary-strip" aria-label="Weekly overview">
+        <div class="summary-item"><span class="summary-number">05</span><span>class meetings</span></div>
+        <span class="summary-divider" aria-hidden="true"></span>
+        <div class="summary-item"><span class="summary-number">02</span><span>personal plans</span></div>
+        <span class="summary-divider" aria-hidden="true"></span>
+        <div class="summary-item"><span class="summary-number" id="taskCount">03</span><span>open tasks</span></div>
+        <div class="summary-message"><span class="status-dot" aria-hidden="true"></span><span id="progressMessage">Your week is taking shape</span></div>
+      </section>
+
+      <section class="planner section-block" id="week" aria-labelledby="weekTitle">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">THE PLAN</p>
+            <h2 id="weekTitle">This week</h2>
+          </div>
+          <div class="calendar-actions">
+            <div class="week-controls" aria-label="Change week">
+              <button class="icon-button" id="back" type="button" aria-label="Previous week" title="Previous week">←</button>
+              <button class="icon-button" id="forward" type="button" aria-label="Next week" title="Next week">→</button>
+            </div>
+            <button class="button button-dark" id="showEventForm" type="button"><span aria-hidden="true">+</span> Add event</button>
+          </div>
+        </div>
+
+        <form class="event-form entry-form" id="eventForm" hidden>
+          <label class="field field-wide">Event name<input name="eventName" type="text" placeholder="e.g. Chemistry review" required maxlength="60"></label>
+          <label class="field">Day<select name="eventDay" required><option value="monday">Monday</option><option value="tuesday">Tuesday</option><option value="wednesday">Wednesday</option><option value="thursday">Thursday</option><option value="friday">Friday</option></select></label>
+          <label class="field">Time<input name="eventTime" type="time" value="12:00" required></label>
+          <label class="field">Kind<select name="eventKind"><option value="class">Class</option><option value="activity">Personal plan</option></select></label>
+          <button class="button button-accent" type="submit">Save event</button>
+        </form>
+
+        <div class="week-grid">
+          <section class="day" data-day="monday"><h3><span>Monday</span><time></time></h3><div class="event-list"><article class="event"><span class="event-time">9:00</span><span class="event-name">Biology</span><span class="event-kind">CLASS</span></article><article class="event activity"><span class="event-time">11:00</span><span class="event-name">Campus radio</span><span class="event-kind">PLAN</span></article></div></section>
+          <section class="day" data-day="tuesday"><h3><span>Tuesday</span><time></time></h3><div class="event-list"><article class="event"><span class="event-time">10:30</span><span class="event-name">Statistics</span><span class="event-kind">CLASS</span></article><article class="event"><span class="event-time">13:00</span><span class="event-name">Psychology</span><span class="event-kind">CLASS</span></article></div></section>
+          <section class="day" data-day="wednesday"><h3><span>Wednesday</span><time></time></h3><div class="event-list"><article class="event"><span class="event-time">9:00</span><span class="event-name">Writing</span><span class="event-kind">CLASS</span></article><article class="event activity"><span class="event-time">13:00</span><span class="event-name">Study group</span><span class="event-kind">PLAN</span></article></div></section>
+          <section class="day" data-day="thursday"><h3><span>Thursday</span><time></time></h3><div class="event-list"><article class="event"><span class="event-time">9:00</span><span class="event-name">Biology lab</span><span class="event-kind">CLASS</span></article><article class="event"><span class="event-time">13:00</span><span class="event-name">Writing</span><span class="event-kind">CLASS</span></article></div></section>
+          <section class="day" data-day="friday"><h3><span>Friday</span><time></time></h3><div class="event-list"><article class="event"><span class="event-time">10:30</span><span class="event-name">Statistics</span><span class="event-kind">CLASS</span></article><article class="event"><span class="event-time">13:00</span><span class="event-name">Psychology</span><span class="event-kind">CLASS</span></article></div></section>
+        </div>
+      </section>
+
+      <div class="lower-grid">
+        <section class="tasks section-block" id="tasks" aria-labelledby="tasksTitle">
+          <div class="section-heading compact-heading">
+            <div><p class="section-kicker">KEEP IT MOVING</p><h2 id="tasksTitle">Next up <span class="task-total" id="taskTotal">3</span></h2></div>
+          </div>
+          <form class="task-form entry-form" id="taskForm">
+            <label class="visually-hidden" for="taskInput">New task</label>
+            <input id="taskInput" name="taskName" type="text" placeholder="Add a task to your list" required maxlength="80">
+            <label class="visually-hidden" for="taskDue">Task due day</label>
+            <select id="taskDue" name="taskDue" aria-label="Task due day"><option value="Monday">Mon</option><option value="Tuesday">Tue</option><option value="Wednesday">Wed</option><option value="Thursday">Thu</option><option value="Friday">Fri</option></select>
+            <button class="button button-accent add-task-button" type="submit" aria-label="Add task" title="Add task">+</button>
+          </form>
+          <ul class="task-list" id="taskList">
+            <li class="task-row"><label><input type="checkbox"><span class="task-name">Biology lab report</span></label><span class="due-label">Wed</span></li>
+            <li class="task-row"><label><input type="checkbox"><span class="task-name">Read chapter 8</span></label><span class="due-label">Thu</span></li>
+            <li class="task-row"><label><input type="checkbox"><span class="task-name">Statistics problem set</span></label><span class="due-label">Fri</span></li>
+          </ul>
+          <p class="empty-tasks" id="emptyTasks" hidden>All caught up. Nice work.</p>
+        </section>
+
+        <section class="courses section-block" id="courses" aria-labelledby="coursesTitle">
+          <div class="section-heading compact-heading">
+            <div><p class="section-kicker">YOUR SEMESTER</p><h2 id="coursesTitle">Courses</h2></div>
+            <span class="course-count">04 TOTAL</span>
+          </div>
+          <ul class="course-list">
+            <li><span class="course-swatch swatch-green" aria-hidden="true"></span><span>Biology</span><span class="course-code">BIO 114</span></li>
+            <li><span class="course-swatch swatch-coral" aria-hidden="true"></span><span>Statistics</span><span class="course-code">STA 202</span></li>
+            <li><span class="course-swatch swatch-blue" aria-hidden="true"></span><span>Psychology</span><span class="course-code">PSY 101</span></li>
+            <li><span class="course-swatch swatch-yellow" aria-hidden="true"></span><span>Writing</span><span class="course-code">WRT 110</span></li>
+          </ul>
+        </section>
+      </div>
+      <footer class="page-footer">A good plan leaves room to breathe.</footer>
+    </main>
+  </div>
+</body>
+</html>
